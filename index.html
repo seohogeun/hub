@@ -56,11 +56,12 @@
   .err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px;text-align:center}
   .err a{color:var(--red);font-weight:600}
 
-  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} /* fix245: 4칸(오답폼·영상·공지·성적표) = 2×2 */
   .feat div{background:var(--card);border-radius:16px;padding:16px 10px 14px;text-align:center;box-shadow:0 1px 2px rgba(16,16,20,.04)}
   .feat .ic{width:40px;height:40px;margin:0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--red-soft);color:var(--red)}
   .feat div:nth-child(2) .ic{background:#ececee;color:var(--ink)}
   .feat div:nth-child(3) .ic{background:var(--warn-soft);color:var(--warn)}
+  .feat div:nth-child(4) .ic{background:#FDEEF5;color:#EC0078}
   .feat svg{width:20px;height:20px}
   .feat b{display:block;font-size:13px;font-weight:600;margin-top:10px}
   .feat span{display:block;font-size:11px;color:var(--mute);margin-top:4px;line-height:1.45}
@@ -81,7 +82,7 @@
   .classhead h2{font-size:34px;font-weight:500;letter-spacing:-.035em;margin-top:12px;line-height:1.15}
   #whoLine{font-size:15px;color:#d9d9dc;margin-top:6px;font-weight:300}
   #whoLine b{color:#fff;font-weight:600}
-  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:22px;background:#2a2a2e;border-radius:14px;overflow:hidden}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:22px;background:#2a2a2e;border-radius:14px;overflow:hidden}
   .stats div{background:var(--night2);padding:12px 12px 11px}
   .stats b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .stats b.hot{color:#b3a8ff}
@@ -123,6 +124,16 @@
   .motto{border-left-color:#8b7cf6} .foot i{background:#8b7cf6} .lab b{color:#8b7cf6}
   .it .due,.st.late,.err,.err a{color:#c8322b} .st.late{background:#fbe9e7} .it.k-form .ic,.feat div:first-child .ic{background:#eeebfe;color:#8b7cf6}
   .it a.go.v,.install .ic{background:var(--night)} .it.k-video .ic,.feat div:nth-child(2) .ic{background:#ecebf3;color:#2a2350}
+  /* fix245 내 성적표·진단지(COMMS_RULES §2) — 최신 1장씩 크게, 지난 기록은 접어서 시즌별 한 줄 */
+  #rep .lab:first-child{margin-top:26px}
+  .rp-big{padding:14px;cursor:pointer}.rp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}.rp-h b{font-size:15px;font-weight:600;letter-spacing:-.02em}.rp-h span{font-size:12px;color:var(--mute);white-space:nowrap}
+  .rp-img{width:100%;border-radius:10px;border:1px solid var(--line);min-height:140px;background:#faf9f7;display:block}
+  .rp-more{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+  .rp-old summary{cursor:pointer;font-weight:600;font-size:14.5px}.rp-old summary span,.rp-s summary span{color:var(--mute);font-weight:500;margin-left:6px}
+  .rp-s{margin-top:10px}.rp-s summary{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
+  .rp-row{display:grid;grid-template-columns:46px 1fr auto;gap:8px;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:13.5px}.rp-row b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rp-row span{color:var(--mute)}
+  .rp-ov{position:fixed;inset:0;background:#111;z-index:50;overflow:auto}.rp-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--night);color:#fff;font-size:14px}.rp-bar a{color:#fff;text-decoration:none;border:1px solid #4a4466;border-radius:99px;padding:5px 12px;font-size:13px}
+  .rp-pages{color:#fff;padding:10px;text-align:center}.rp-pages img{width:100%;max-width:800px;display:block;margin:0 auto 10px;background:#fff}
 </style></head><body><div class="wrap">
   <header class="mast" id="mast">
     <svg class="art" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -175,6 +186,7 @@
         <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6M9 12l2 2 4-4"/></svg></div><b>숙제 오답폼</b><span>틀린 번호만 체크해서 제출</span></div>
         <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></div><b>수업 영상</b><span>그날 수업 다시 보기</span></div>
         <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></div><b>공지</b><span>보강·일정 한 줄 안내</span></div>
+        <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></div><b>성적표 · 진단지</b><span>내 것만, 회차별로 다시 보기</span></div>
       </div>
       <div class="lab"><b>03</b>APP</div>
       <div class="card" id="install"><div class="install"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6M9 11l3 3 3-3"/></svg></div><div style="flex:1;min-width:0"><b>홈 화면에 추가</b><div class="sub">한 번 추가해 두면 앱처럼 아이콘으로 바로 열려요.</div></div></div>
@@ -183,7 +195,7 @@
     </div>
     <div id="admin" class="view hide"><div id="adminList"></div></div>
     <div id="pick" class="view hide"><div id="pickList"></div><a href="#" id="pickBack" class="back">다른 번호로 들어가기</a></div>
-    <div id="home" class="view hide"><div id="list"></div></div>
+    <div id="home" class="view hide"><div id="list"></div><div id="rep"></div></div>
   </main>
   <footer class="foot"><b>나의 자부심이 너의 자신감으로</b><i></i>수학강사 서호근</footer>
 </div>
@@ -212,7 +224,8 @@
     $('clsName').textContent=c.name;$('whoLine').innerHTML=WHO?('<b>'+esc(WHO)+'</b> 학생, 반가워요'):(ADMIN?'관리자 보기':'');const L=$('list');L.innerHTML='';
     // 머리 숫자 3칸: 남은 오답폼(관리자 보기=전체 폼) · 수업 영상 · 공지
     const nForm=c.items.filter(it=>it.kind==='form'&&(ADMIN||!done(it))).length,nVid=c.items.filter(it=>it.kind==='video').length,nNot=c.items.filter(it=>it.kind==='notice').length;
-    $('stats').innerHTML='<div><b class="'+(nForm&&!ADMIN?'hot':'')+'">'+nForm+'</b><span>'+(ADMIN?'오답폼':'남은 오답폼')+'</span></div><div><b>'+nVid+'</b><span>수업 영상</span></div><div><b>'+nNot+'</b><span>공지</span></div>';
+    $('stats').innerHTML='<div><b class="'+(nForm&&!ADMIN?'hot':'')+'">'+nForm+'</b><span>'+(ADMIN?'오답폼':'남은 오답폼')+'</span></div><div><b>'+nVid+'</b><span>수업 영상</span></div><div><b>'+nNot+'</b><span>공지</span></div><div id="stRep" style="cursor:pointer"><b>·</b><span>성적표</span></div>';
+    { const sr=$('stRep'); if(sr) sr.onclick=()=>{const b=$('rep');if(b&&b.firstChild)b.scrollIntoView({behavior:'smooth'});}; }
     if(c.archived){L.innerHTML='<div class="card empty">지난 학기 반입니다. 새 반 배정은 선생님께 문의하세요.</div>';}
     if(!c.items.length&&!c.archived){L.innerHTML='<div class="card empty">아직 올라온 내용이 없어요.</div>';}
     // 구역 나누기(2026-08-23 선생님 — "오답 제출 / 수업 영상 다시보기"로 구분): 공지 → 오답 제출 → 수업 영상 다시보기
@@ -230,9 +243,31 @@
       d.innerHTML='<div class="ic">'+ICON[k[0]]+'</div><div style="flex:1;min-width:0"><div class="t">'+esc(it.title)+'</div><div class="m">'+k[1]+(it.assign?' · 내준 날 '+fmt(it.assign):'')+(it.due?' · <span class="due">마감 '+fmt(it.due)+'</span>':'')+(it.at&&!it.assign?' · '+fmt(it.at):'')+'</div>'+stat+(it.url&&k[2]?'<a class="go '+k[3]+(again?' again':'')+'" href="'+esc(it.kind==='form'&&it.pf&&T6?it.pf+T6:it.url)+'" target="_blank" rel="noopener">'+btn+ARROW+'</a>':'')+'</div>';return d;}
     CUR=cid;
     for(const [kind,en,ko] of SEC){const its=c.items.filter(it=>it.kind===kind);if(!its.length)continue;const h=document.createElement('div');h.className='lab';h.innerHTML='<b>'+en+'</b><span class="ko">'+ko+'</span><span class="n">'+its.length+'</span>';L.appendChild(h);for(const it of its)L.appendChild(mk(it));}
-    show('home');window.scrollTo(0,0);}
+    show('home');window.scrollTo(0,0);loadReports(cid);}
   $('list').addEventListener('click',e=>{const a=e.target.closest('a.go');if(!a)return;const card=a.closest('.it');const id=card&&card.dataset.id;if(id&&card.dataset.kind==='form'&&HASH){try{localStorage.setItem('hub_went_'+HASH+'_'+id,String(Date.now()));}catch(e){}setTimeout(()=>render(CUR),300);}});
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  // fix245 내 성적표·진단지: 번호로 만든 열쇠로 내 목록(r/<이름>.bin)만 풀어 본다 — 다른 학생 것은 열쇠가 달라 못 연다
+  const REPIMG={};let REPK=null,REPKT='',REPSEQ=0;
+  async function repKey(t6){if(REPK&&REPKT===t6)return REPK;const enc=new TextEncoder();const k=await crypto.subtle.importKey('raw',enc.encode(t6),'PBKDF2',false,['deriveBits']);const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(D.salt+'|rep'),iterations:200000},k,384));const key=await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['decrypt']);REPK={key:key,name:[...b.slice(32,48)].map(x=>x.toString(16).padStart(2,'0')).join('')};REPKT=t6;return REPK;}
+  async function repGet(key,f,fresh){const r=await fetch('r/'+f+'.bin'+(fresh?'?'+Date.now():''),fresh?{cache:'no-store'}:{});if(!r.ok)return null;const u=new Uint8Array(await r.arrayBuffer());return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)));}
+  async function repImg(key,f){if(REPIMG[f])return REPIMG[f];try{const b=await repGet(key,f,false);if(!b)return '';REPIMG[f]=URL.createObjectURL(new Blob([b],{type:'image/png'}));return REPIMG[f];}catch(e){return '';}}
+  function repCount(n){const sr=$('stRep');if(!sr)return;sr.querySelector('b').textContent=String(n);sr.querySelector('b').className=n?'hot':'';}
+  async function loadReports(cid){const seq=++REPSEQ;const box=$('rep');if(!box)return;box.innerHTML='';if(!T6||ADMIN){repCount(0);return;}
+    let K,L;try{K=await repKey(T6);const b=await repGet(K.key,K.name,true);if(!b){if(seq===REPSEQ)repCount(0);return;}L=JSON.parse(new TextDecoder().decode(b)).e||[];}catch(e){if(seq===REPSEQ)repCount(0);return;}
+    if(seq!==REPSEQ)return;
+    L=L.filter(x=>x.c===cid&&(!WHO||x.n===WHO));repCount(L.length);if(!L.length)return;
+    const lastR=L.find(x=>x.k==='report'),lastD=L.find(x=>x.k==='diag');
+    const big=x=>'<div class="card rp-big" data-id="'+esc(x.id)+'"><div class="rp-h"><b>'+esc(x.t)+'</b><span>'+fmt(x.d)+(x.sc!=null?' · '+x.sc+'점':'')+'</span></div><img class="rp-img" alt=""><div class="rp-more">'+(x.f.length>1?'눌러서 '+x.f.length+'장 모두 보기':'눌러서 크게 보기')+'</div></div>';
+    const rest=L.filter(x=>x!==lastR&&x!==lastD);const curS=(L[0]||{}).s||'';const groups=[];
+    for(const x of rest){const s=x.s||'그 밖의 기록';let g=groups.find(y=>y.s===s);if(!g){g={s:s,xs:[]};groups.push(g);}g.xs.push(x);}
+    const row=x=>'<a href="#" class="rp-row" data-id="'+esc(x.id)+'"><span>'+fmt(x.d)+'</span><b>'+esc(x.t)+'</b><span>'+(x.k==='diag'?'진단지':(x.sc!=null?x.sc+'점':''))+'</span></a>';
+    box.innerHTML='<div class="lab"><b>REPORT</b><span class="ko">내 성적표 · 진단지</span><span class="n">'+L.length+'</span></div>'+(lastR?big(lastR):'')+(lastD?big(lastD):'')
+      +(rest.length?'<details class="card rp-old"><summary>지난 기록<span>'+rest.length+'</span></summary>'+groups.map(g=>'<details class="rp-s"'+(g.s===curS?' open':'')+'><summary>'+esc(g.s)+'<span>'+g.xs.length+'</span></summary>'+g.xs.map(row).join('')+'</details>').join('')+'</details>':'');
+    const byId=id=>L.find(x=>x.id===id);
+    box.querySelectorAll('.rp-big').forEach(async c=>{const x=byId(c.dataset.id);c.onclick=()=>repView(K,x);const u=await repImg(K.key,x.f[0]);if(u)c.querySelector('.rp-img').src=u;});
+    box.querySelectorAll('.rp-row').forEach(a=>a.onclick=e=>{e.preventDefault();repView(K,byId(a.dataset.id));});}
+  async function repView(K,x){if(!x)return;const o=document.createElement('div');o.className='rp-ov';o.innerHTML='<div class="rp-bar"><b>'+esc(x.t)+'</b><a href="#">닫기</a></div><div class="rp-pages">불러오는 중…</div>';document.body.appendChild(o);o.querySelector('a').onclick=e=>{e.preventDefault();o.remove();};
+    const us=[];for(const f of x.f)us.push(await repImg(K.key,f));o.querySelector('.rp-pages').innerHTML=us.filter(Boolean).map(u=>'<img src="'+u+'" alt="">').join('')||'그림을 불러오지 못했어요.';}
   async function enter(t6,remember){if(!D){$('err').innerHTML=RETRY;return;}if(!/^\d{6}$/.test(t6)){$('err').textContent='숫자 6자리를 입력하세요.';return;}
     $('err').textContent='확인 중…';const h=await sha(t6);$('err').textContent='';HASH=h;T6=t6;if(D.adminHash&&h===D.adminHash){ADMIN=true;WHO='';HASH='';T6='';adminHome();return;}const ent=D.students[h];const cls=(ent||[]).map(x=>x.c);const nameOf=cid=>((ent||[]).find(x=>x.c===cid)||{}).n||'';if(!cls||!cls.length){$('err').textContent='등록되지 않은 번호예요. 수험번호 뒤 6자리를 다시 확인해 주세요.';localStorage.removeItem('hub_t6');return;}
     if(cls.length===1){WHO=nameOf(cls[0]);render(cls[0]);return;}
