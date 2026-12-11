@@ -218,7 +218,7 @@
   function adminHome(){const L=$('adminList');L.innerHTML='';for(const [cid,c] of Object.entries(D.classes)){const b=document.createElement('button');b.className='ghost';b.textContent=c.name+' ('+c.items.length+')';b.onclick=()=>{WHO='';render(cid);$('logout').textContent='관리자 목록';};L.appendChild(b);}show('admin');window.scrollTo(0,0);}
   $('pickBack').onclick=e=>{e.preventDefault();HASH='';T6='';WHO='';$('t6').value='';show('login');};
   $('adminOut').onclick=e=>{e.preventDefault();ADMIN=false;$('logout').textContent='다른 번호';$('t6').value='';show('login');};
-  let WHO='', HASH='', T6='';
+  let WHO='', HASH='', T6='';window.__hub={get D(){return D},get HASH(){return HASH},get T6(){return T6},get ADMIN(){return ADMIN},get WHO(){return WHO}};
   const done=it=>!!(it.subs&&HASH&&it.subs[HASH]);
   function render(cid){const c=D.classes[cid];if(!c){show('login');$('err').textContent='반 정보가 없습니다. 선생님께 문의하세요.';return;}
     $('clsName').textContent=c.name;$('whoLine').innerHTML=WHO?('<b>'+esc(WHO)+'</b> 학생, 반가워요'):(ADMIN?'관리자 보기':'');const L=$('list');L.innerHTML='';
@@ -243,7 +243,7 @@
       d.innerHTML='<div class="ic">'+ICON[k[0]]+'</div><div style="flex:1;min-width:0"><div class="t">'+esc(it.title)+'</div><div class="m">'+k[1]+(it.assign?' · 내준 날 '+fmt(it.assign):'')+(it.due?' · <span class="due">마감 '+fmt(it.due)+'</span>':'')+(it.at&&!it.assign?' · '+fmt(it.at):'')+'</div>'+stat+(it.url&&k[2]?'<a class="go '+k[3]+(again?' again':'')+'" href="'+esc(it.kind==='form'&&it.pf&&T6?it.pf+T6:it.url)+'" target="_blank" rel="noopener">'+btn+ARROW+'</a>':'')+'</div>';return d;}
     CUR=cid;
     for(const [kind,en,ko] of SEC){const its=c.items.filter(it=>it.kind===kind);if(!its.length)continue;const h=document.createElement('div');h.className='lab';h.innerHTML='<b>'+en+'</b><span class="ko">'+ko+'</span><span class="n">'+its.length+'</span>';L.appendChild(h);for(const it of its)L.appendChild(mk(it));}
-    show('home');window.scrollTo(0,0);loadReports(cid);}
+    show('home');window.scrollTo(0,0);loadReports(cid);try{window.__hubExtra&&window.__hubExtra(cid);}catch(e){}}
   $('list').addEventListener('click',e=>{const a=e.target.closest('a.go');if(!a)return;const card=a.closest('.it');const id=card&&card.dataset.id;if(id&&card.dataset.kind==='form'&&HASH){try{localStorage.setItem('hub_went_'+HASH+'_'+id,String(Date.now()));}catch(e){}setTimeout(()=>render(CUR),300);}});
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   // fix245 내 성적표·진단지: 번호로 만든 열쇠로 내 목록(r/<이름>.bin)만 풀어 본다 — 다른 학생 것은 열쇠가 달라 못 연다
@@ -290,4 +290,45 @@
     how.innerHTML='크롬 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → <b>추가</b>';
   };
 })();
-</script></body></html>
+</script><style>.hx-q{width:100%;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.hx-g{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:700}.hx-v>.card{margin-left:0;margin-right:0;box-shadow:none;border:1px solid var(--line)}.hx-h{cursor:default}.hx-ok{color:var(--ok)}.hx-no{color:#c0392b}</style><script>(function client(FX) {
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var md = function (s) { if (!s) return ''; var t = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T00:00:00' : s); if (isNaN(t)) return ''; return ('0' + (t.getMonth() + 1)).slice(-2) + '.' + ('0' + t.getDate()).slice(-2); };
+  var safe = function (u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; };
+  var lab = function (en, ko, n) { var h = document.createElement('div'); h.className = 'lab'; h.innerHTML = '<b>' + en + '</b><span class="ko">' + ko + '</span><span class="n">' + n + '</span>'; return h; };
+  window.__hubExtra = function (cid) {
+    var H = window.__hub; if (!H || !H.D) return; var c = H.D.classes[cid]; if (!c || c.archived) return;
+    var L = document.getElementById('list'); if (!L) return;
+    var top = document.createDocumentFragment();
+    // ② 고정 자료 — 공지와 달리 14일 뒤에도 남는다
+    if (FX.pins && c.pins && c.pins.length) {
+      top.appendChild(lab('PINNED', '고정 자료', c.pins.length));
+      c.pins.forEach(function (p) { var d = document.createElement('div'); d.className = 'card it'; var u = safe(p.url);
+        d.innerHTML = '<div style="flex:1;min-width:0"><div class="t">' + esc(p.title) + '</div><div class="m">고정 자료 · ' + md(p.at) + '</div>' + (u ? '<a class="go" href="' + esc(u) + '" target="_blank" rel="noopener">열기</a>' : '') + '</div>'; top.appendChild(d); });
+    }
+    if (top.childNodes.length) { var emp = L.querySelector('.card.empty'); if (emp) emp.remove(); L.insertBefore(top, L.firstChild); }
+    // ③ 지난 영상 — 최근 5개만 펼쳐 두고 나머지는 접어서 달별로, 제목으로 찾기
+    if (FX.vgroup) {
+      var vs = [].slice.call(L.querySelectorAll('.card.it[data-kind="video"]'));
+      if (vs.length > 5) {
+        var byId = {}; c.items.forEach(function (it) { byId[it.id] = it; });
+        var rest = vs.slice(5), groups = [], gm = {};
+        rest.forEach(function (n) { var it = byId[n.dataset.id] || {}; var t = new Date(it.at || NaN); var k = isNaN(t) ? '그 밖' : t.getFullYear() + '년 ' + (t.getMonth() + 1) + '월'; if (!gm[k]) { gm[k] = { k: k, ns: [] }; groups.push(gm[k]); } gm[k].ns.push(n); });
+        var det = document.createElement('details'); det.className = 'card rp-old hx-v';
+        det.innerHTML = '<summary>지난 영상<span>' + rest.length + '</span></summary><input class="hx-q" type="search" placeholder="제목으로 찾기 (예: 원의 방정식)">';
+        vs[4].parentNode.insertBefore(det, vs[4].nextSibling);
+        groups.forEach(function (g) { var h = document.createElement('div'); h.className = 'hx-g'; h.textContent = g.k + ' · ' + g.ns.length + '개'; det.appendChild(h); g.ns.forEach(function (n) { det.appendChild(n); }); });
+        var q = det.querySelector('.hx-q');
+        q.oninput = function () { var w = q.value.trim().toLowerCase(); rest.forEach(function (n) { var it = byId[n.dataset.id] || {}; n.style.display = (!w || String(it.title || '').toLowerCase().indexOf(w) >= 0) ? '' : 'none'; }); [].forEach.call(det.querySelectorAll('.hx-g'), function (h) { h.style.display = w ? 'none' : ''; }); };
+      }
+    }
+    // ④ 지난 오답폼 제출 기록 — 본인 번호로 들어왔을 때만(관리자 보기에는 없다)
+    if (FX.history && H.HASH && c.past && c.past.length) {
+      var done = 0, known = 0;
+      var rows = c.past.map(function (p) { var ts = p.subs && p.subs[H.HASH]; if (p.subs) known++; if (ts) done++;
+        return '<div class="rp-row hx-h"><span>' + md(p.due || p.assign) + '</span><b>' + esc(p.title) + '</b><span class="' + (ts ? 'hx-ok' : (p.subs ? 'hx-no' : '')) + '">' + (ts ? md(ts) + ' 제출' : (p.subs ? '미제출' : '기록 없음')) + '</span></div>'; }).join('');
+      L.appendChild(lab('HISTORY', '지난 오답폼 제출 기록', c.past.length));
+      var hd = document.createElement('details'); hd.className = 'card rp-old hx-hist';
+      hd.innerHTML = '<summary>' + known + '개 가운데 ' + done + '개 제출<span>' + (known - done ? '미제출 ' + (known - done) : '모두 제출') + '</span></summary>' + rows; L.appendChild(hd);
+    }
+  };
+})({"history":true,"vgroup":true,"pins":true});</script></body></html>
